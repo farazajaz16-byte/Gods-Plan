@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GODS PLAN | Elite Esports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-gradient: linear-gradient(135deg, #050505 0%, #001a1a 100%);
+            --neon-teal: #00f2ff;
+            --teal-glow: rgba(0, 242, 255, 0.5);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-dark);
+            background: var(--bg-gradient);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Animations --- */
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 5px var(--neon-teal); }
+            50% { box-shadow: 0 0 20px var(--neon-teal); }
+            100% { box-shadow: 0 0 5px var(--neon-teal); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Navbar --- */
+        nav {
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--neon-teal);
+            text-shadow: 0 0 10px var(--teal-glow);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            padding-top: 80px;
+        }
+
+        .badge {
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid var(--neon-teal);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 2rem;
+            color: var(--neon-teal);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 0 30px var(--teal-glow);
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--neon-teal);
+            color: #000;
+            border: none;
+            animation: glowPulse 2s infinite;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--neon-teal);
+            color: var(--neon-teal);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 242, 255, 0.1);
+        }
+
+        /* --- Team Section --- */
+        .section-padding { padding: 100px 10%; }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .player-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-teal);
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: #111;
+            border: 3px solid var(--neon-teal);
+            box-shadow: 0 0 15px var(--teal-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .player-card h3 {
+            color: var(--neon-teal);
+            margin-bottom: 5px;
+        }
+
+        .role {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* --- About Section --- */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .specs {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .specs li {
+            padding-left: 20px;
+            position: relative;
+            font-weight: 600;
+        }
+
+        .specs li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--neon-teal);
+        }
+
+        /* --- Contact --- */
+        .contact {
+            text-align: center;
+            background: rgba(0, 242, 255, 0.02);
+        }
+
+        .contact h2 { font-size: 2.5rem; margin-bottom: 30px; }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .about-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3.5rem; }
+            .btn-group { flex-direction: column; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">GODS PLAN</div>
+        <div class="menu-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="badge">🟢 Available for Tournaments & Scrims</div>
+        <h1>GODS PLAN</h1>
+        <p>Elite Competitive Esports Squad. Building dominance in every match. Strategic gameplay, aggressive pushes, and sharp sniper control.</p>
+        <div class="btn-group">
+            <a href="#team" class="btn btn-primary">View Team</a>
+            <a href="#about" class="btn btn-outline">Our Roles</a>
+        </div>
+    </header>
+
+    <section id="team" class="section-padding">
+        <h2 style="text-align: center; margin-bottom: 10px;">The Squad</h2>
+        <p style="text-align: center; color: #888;">Meet the warriors behind the plan.</p>
+        
+        <div class="team-grid">
+            <div class="player-card">
+                <div class="avatar">F</div>
+                <h3>FARAZ</h3>
+                <span class="role">Rusher</span>
+                <p>Frontline aggression specialist. Fearless entry fragger who breaks defenses.</p>
+            </div>
+
+            <div class="player-card">
+                <div class="avatar">A</div>
+                <h3>ABID</h3>
+                <span class="role">Assaulter / IGL</span>
+                <p>Tactical mastermind and in-game leader. Controls rotations and leads the squad.</p>
+            </div>
+
+            <div class="player-card">
+                <div class="avatar">AP</div>
+                <h3>APELOX</h3>
+                <span class="role">Rusher / Sniper</span>
+                <p>Dual-role menace. Deadly at close range and lethal from distance.</p>
+            </div>
+
+            <div class="player-card">
+                <div class="avatar">S</div>
+                <h3>SPEED</h3>
+                <span class="role">Rusher / Sniper</span>
+                <p>Fast reactions, precision aim. Silent but deadly under pressure.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding" style="background: rgba(0,0,0,0.3);">
+        <div class="about-container">
+            <div>
+                <h2 style="color: var(--neon-teal); margin-bottom: 20px;">Why Gods Plan?</h2>
+                <p>We are a high-performance competitive squad focused on teamwork, strategy, and mechanical excellence. Every member plays with discipline, synergy, and confidence. We don’t just play — we conquer.</p>
+            </div>
+            <div>
+                <ul class="specs">
+                    <li>Aggressive Rush Strategy</li>
+                    <li>Long-Range Sniper Control</li>
+                    <li>Tactical Rotations</li>
+                    <li>Competitive Scrims</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding contact">
+        <h2>Join or Challenge Us</h2>
+        <div class="btn-group" style="justify-content: center; margin-top: 30px;">
+            <a href="tel:9697968886" class="btn btn-primary">Call: 9697968886</a>
+            <a href="#" class="btn btn-outline">Book Scrim</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 GODS PLAN ESPORTS. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        // Simple Scroll Reveal Effect
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.player-card, .about-container').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(30px)";
+            el.style.transition = "all 0.8s ease-out";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
